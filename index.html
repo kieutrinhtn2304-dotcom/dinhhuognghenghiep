@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trắc nghiệm định hướng nghề nghiệp</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffecd2, #fcb69f);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 800px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+h1 {
+    text-align: center;
+}
+
+.stickers {
+    text-align: center;
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.question {
+    margin-bottom: 20px;
+}
+
+button {
+    display: block;
+    margin: 20px auto;
+    padding: 12px 25px;
+    border: none;
+    background: #ff6b6b;
+    color: white;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff3b3b;
+}
+
+#result {
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="stickers">🐶 🐱 🐼 🐸 🦊</div>
+    <h1>Trắc nghiệm định hướng nghề nghiệp</h1>
+
+    <form id="quiz">
+
+        <!-- 10 câu hỏi -->
+        <script>
+        const questions = [
+        "1. Bạn thích làm gì vào cuối tuần?",
+        "2. Môn học bạn thích nhất?",
+        "3. Bạn thích làm việc:",
+        "4. Bạn thích môi trường làm việc:",
+        "5. Bạn thường được bạn bè khen là:",
+        "6. Khi giải quyết vấn đề bạn:",
+        "7. Bạn thích tạo ra:",
+        "8. Bạn muốn công việc tương lai:",
+        "9. Bạn thích xem nội dung:",
+        "10. Điều bạn quan tâm nhất:"
+        ];
+
+        const options = [
+        ["Lập trình 🧑‍💻","Trò chuyện với mọi người 🗣️","Vẽ vời 🎨"],
+        ["Toán – Tin 📊","Văn – Sử 📚","Mỹ thuật 🎭"],
+        ["Với máy tính 💻","Với con người 👥","Tự do một mình 🌈"],
+        ["Văn phòng hiện đại 🏢","Trường học – bệnh viện 🏫","Studio sáng tạo 🎬"],
+        ["Thông minh 🤓","Hoà đồng 😊","Sáng tạo ✨"],
+        ["Phân tích logic 🔍","Hỏi ý kiến người khác 🤝","Nghĩ khác biệt 💡"],
+        ["Phần mềm – robot 🤖","Giúp đỡ cộng đồng ❤️","Thiết kế – video 🎥"],
+        ["Thu nhập cao 💰","Có ý nghĩa xã hội 🌍","Tự do sáng tạo 🎨"],
+        ["Công nghệ 🚀","Phát triển bản thân 📖","Nghệ thuật 🎶"],
+        ["Tương lai ổn định 📈","Giúp người khác 🤍","Được thể hiện bản thân 🌟"]
+        ];
+
+        const form = document.getElementById("quiz");
+
+        questions.forEach((q, index) => {
+            let div = document.createElement("div");
+            div.className = "question";
+            div.innerHTML = "<p>"+q+"</p>";
+
+            options[index].forEach((opt, i) => {
+                div.innerHTML += `
+                <label>
+                <input type="radio" name="q${index}" value="${i}" required> ${opt}
+                </label><br>`;
+            });
+
+            form.appendChild(div);
+        });
+        </script>
+
+        <button type="button" onclick="checkResult()">Xem kết quả 🐾</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function checkResult() {
+    let tech = 0;
+    let social = 0;
+    let creative = 0;
+
+    for(let i=0;i<10;i++){
+        let answer = document.querySelector(`input[name="q${i}"]:checked`);
+        if(!answer){
+            alert("Làm hết câu hỏi đi bà ơi 🥹");
+            return;
+        }
+
+        if(answer.value == 0) tech++;
+        else if(answer.value == 1) social++;
+        else creative++;
+    }
+
+    let resultText = "";
+
+    if(tech >= social && tech >= creative){
+        resultText = "🤖 Hợp ngành Công nghệ thông tin – Kỹ thuật – AI – Lập trình 🐶";
+    }
+    else if(social >= tech && social >= creative){
+        resultText = "❤️ Hợp ngành Giáo dục – Tâm lý – Y tế – Xã hội 🐱";
+    }
+    else{
+        resultText = "🎨 Hợp ngành Thiết kế – Truyền thông – Marketing – Nghệ thuật 🐼";
+    }
+
+    document.getElementById("result").innerHTML = resultText + "<br><br>🐸 Kết quả chỉ mang tính tham khảo nhaaa!";
+}
+</script>
+
+</body>
+</html>
